@@ -1,7 +1,7 @@
 /* Shared component classes. Canonical treatments from CYA Design System 2.0. */
 @layer components {
-  /* One button style (Glenn, 18 Nov 2026). White on gold passes WCAG AA only as large text,
-     so the label never drops below 19px bold. Every other action is a text link. */
+  /* The primary button (Glenn, 18 Nov 2026). White on gold passes WCAG AA only as large text,
+     so the label never drops below 19px bold. One per view. */
   .cya-btn {
     display: inline-flex;
     align-items: center;
@@ -27,7 +27,19 @@
   .cya-btn--primary { background: var(--cya-action-primary); color: var(--cya-action-primary-text); }
   .cya-btn--primary:hover { background: var(--cya-action-primary-hover); }
 
-  /* Text link: every action that is not the one button. */
+  /* Secondary button (Glenn, 13 Dec 2026), only beside the gold button: the same size, corners and
+     type as a primary teal outline. Use with .cya-btn: class="cya-btn cya-btn--secondary". */
+  .cya-btn.cya-btn--secondary { background: transparent; color: var(--cya-text-brand); border-color: var(--cya-border-brand); }
+  .cya-btn.cya-btn--secondary:hover { background: var(--cya-teal); color: var(--cya-white); }
+  .cya-surface-deep .cya-btn.cya-btn--secondary { color: var(--cya-white); border-color: var(--cya-white); }
+  .cya-surface-deep .cya-btn.cya-btn--secondary:hover { background: var(--cya-white); color: var(--cya-teal-deep); }
+  /* On phones a gold and secondary pair stacks full width, gold first. */
+  @media (max-width: 700px) {
+    :has(> .cya-btn--secondary) { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+    :has(> .cya-btn--secondary) > .cya-btn { width: 100%; }
+  }
+
+  /* Text link: a standalone action with no gold button beside it. */
   .cya-link,
   .cya-btn--text {
     display: inline;

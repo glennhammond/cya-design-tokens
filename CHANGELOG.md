@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 (13 December 2026)
+
+- **Secondary button is back** (Glenn, 13 Dec 2026), as `.cya-btn.cya-btn--secondary`, used only beside the gold button. Same 52px height, 8px corners and Urbanist 700 at 19px; transparent with a 1px primary teal border and teal text; hover fills teal with white text; white border and text inside `.cya-surface-deep`.
+- **Phones:** at 700px and below, a gold and secondary pair stacks full width, gold first (any flex parent of `.cya-btn--secondary`).
+- `.cya-link` is now for a standalone action with no gold button beside it.
+
 ## 2.2.0 (18 November 2026)
 
 Breaking for any project that uses the retired values or classes; `cya-brand-check` flags the colours.
