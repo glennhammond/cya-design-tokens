@@ -129,4 +129,46 @@
     border-radius: var(--cya-radius-sm);
     background: var(--cya-surface-card);
   }
+
+  /* Direction C. A reserved number column keeps wrapped text aligned.
+     Use native list-item counting so start, value and reversed are respected. */
+  ol:is(.cya-numbered,.cya-process) {
+    padding-inline-start:0;
+    list-style-type:decimal-leading-zero;
+  }
+  ol:is(.cya-numbered,.cya-process) > li {
+    display:list-item;
+    position:relative;
+    padding-inline-start:42px;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+  }
+  ol:is(.cya-numbered,.cya-process) > li + li {margin-block-start:17px}
+  ol:is(.cya-numbered,.cya-process) > li::marker {content:""}
+  ol:is(.cya-numbered,.cya-process) > li::before {
+    content:counter(list-item, decimal-leading-zero);
+    content:counter(list-item, decimal-leading-zero) / "";
+    position:absolute;
+    inset-inline-start:0;
+    top:0;
+    font:700 20px/1.16 var(--cya-font-heading);
+    font-variant-numeric:lining-nums tabular-nums;
+    color:var(--cya-teal);
+  }
+  @media(max-width:760px){
+    ol:is(.cya-numbered,.cya-process) > li {padding-inline-start:36px}
+    ol:is(.cya-numbered,.cya-process) > li::before {font-size:18px;line-height:1.29}
+  }
+  ol.cya-process {margin:24px 0;max-width:875px}
+  ol.cya-process > li {padding-inline-start:72px}
+  ol.cya-process > li + li {margin-block-start:30px}
+  ol.cya-process > li::before {font-size:31px;line-height:1.13}
+  ol.cya-process > li > :is(h2,h3,h4) {margin:0 0 6px;font:700 24px/1.3 var(--cya-font-heading);color:var(--cya-teal)}
+  ol.cya-process > li > p {margin:0;max-width:78ch}
+  @media(max-width:760px){
+    ol.cya-process > li {padding-inline-start:47px}
+    ol.cya-process > li + li {margin-block-start:24px}
+    ol.cya-process > li::before {font-size:23px}
+    ol.cya-process > li > :is(h2,h3,h4) {font-size:20px}
+  }
 }

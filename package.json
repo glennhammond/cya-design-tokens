@@ -1,6 +1,6 @@
 {
   "name": "cya-design-tokens",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "CYA Design System 2.0 tokens, fonts, Tailwind 4 theme, shared component styles and brand check for Corporate Yoga Australia and Wellbeing Studio projects.",
   "private": true,
   "type": "module",
@@ -32,7 +32,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs && git diff --exit-code dist"
+    "check": "node scripts/build.mjs && node scripts/check-numbering.mjs && git diff --exit-code dist"
   },
   "engines": {
     "node": ">=20"
