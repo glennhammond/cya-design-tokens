@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.0 (28 December 2026)
+
+- Adopted Direction C for numbered lists and processes across CYA and Wellbeing Studio. Added opt-in `.cya-numbered` and `.cya-process` styles. Existing pages keep their current appearance.
+
 ## 2.3.0 (13 December 2026)
 
 - **Secondary button is back** (Glenn, 13 Dec 2026), as `.cya-btn.cya-btn--secondary`, used only beside the gold button. Same 52px height, 8px corners and Urbanist 700 at 19px; transparent with a 1px primary teal border and teal text; hover fills teal with white text; white border and text inside `.cya-surface-deep`.

@@ -88,6 +88,37 @@ import { tokens } from "cya-design-tokens";
 chart.color = tokens.colors.teal; // "#115e67"
 ```
 
+## Numbered lists and processes
+
+**Direction C is the permanent standard for Corporate Yoga Australia and Wellbeing Studio.** Approved by Glenn Hammond on 28 December 2026. Use the shared component styles from `index.css` or load `tokens.css` and `components.css` together.
+
+| Use | Class on ol | Desktop number / text inset | Up to 760px |
+| --- | --- | --- | --- |
+| Short instructions, journal contents and access help | `cya-numbered` | 20px / 42px | 18px / 36px |
+| A process with a heading and explanation per step | `cya-process` | 31px / 72px | 23px / 47px |
+
+Use Urbanist Bold 700 in teal #115E67. Start at 01. Align continuation lines and supporting text with the first word. Keep the number column clear of circles, highlights, connectors, rules and shadows. Use 17px between compact items and 30px between process steps (24px on mobile). Limit a process to 875px.
+
+```html
+<ol class="cya-numbered">
+  <li>Setting My Intentions</li>
+  <li>February Habit Tracker</li>
+</ol>
+
+<ol class="cya-process">
+  <li>
+    <h3>Listen</h3>
+    <p>Give them time. Do not rush, interrupt or judge.</p>
+  </li>
+</ol>
+```
+
+Choose h2, h3 or h4 according to the page hierarchy. Use a single numbering source. The shared classes generate numbers automatically. Remove manual labels and old list styling before adopting them. Editors enter the words only.
+
+The existing CYA website grid uses a 54px column with an 18px gap (35px and 12px on mobile). It already renders a number, so keep that implementation until replacing the whole marker. Studio uses the two classes above. Dates, week selectors, media controls and navigation remain separate. Keep the Studio homepage locked.
+
+For changes, compare the website rollout, Studio journals, access help and conversation guides at 1440px and 390px. Confirm one number per item, aligned wrapping, no overflow and no change to the Studio homepage. Obtain design approval before changing this standard.
+
 ## Brand check
 
 Add a script to each project:
